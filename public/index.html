@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f0">
+    <meta name="description" content="Create a Squadroom or join your group by code.">
+    <meta name="api-base-url" content="">
+    <title>Squadroom — group voice rooms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Squadroom home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          squadroom<span class="brand-period">.</span>
+        </a>
+        <a class="topbar-link" href="how-it-works.html">How it works <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="home-intro" aria-labelledby="home-title">
+          <span class="section-kicker">GROUP VOICE ROOMS</span>
+          <h1 id="home-title">Talk with your people.</h1>
+          <p>Create a room or enter a group code to join.</p>
+        </section>
+
+        <section class="action-section" aria-label="Create or join a room">
+          <div class="action-grid">
+            <article class="action-card">
+              <h2>Start a new room</h2>
+              <p>Create a group code and share it with your friends.</p>
+              <form id="create-form" class="action-form">
+                <label for="create-name">Your name</label>
+                <div class="input-wrap">
+                  <input id="create-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Enter your name" required>
+                </div>
+                <button class="button button-dark" type="submit">Create room <span aria-hidden="true">↗</span></button>
+              </form>
+            </article>
+
+            <article class="action-card">
+              <h2>Join a room</h2>
+              <p>Enter the group code your friend shared with you.</p>
+              <form id="join-form" class="action-form">
+                <label for="join-name">Your name</label>
+                <div class="input-wrap">
+                  <input id="join-name" name="name" maxlength="32" autocomplete="nickname" placeholder="Enter your name" required>
+                </div>
+                <label for="group-code">Group code</label>
+                <div class="input-wrap code-wrap">
+                  <input id="group-code" name="room" maxlength="8" autocomplete="off" placeholder="e.g. SUNSET" required>
+                </div>
+                <button class="button button-green" type="submit">Join room <span aria-hidden="true">↗</span></button>
+              </form>
+            </article>
+          </div>
+          <p id="home-message" class="feedback-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="room-view" class="room-section hidden" aria-labelledby="room-title">
+          <div class="room-header">
+            <div><span class="section-kicker">VOICE ROOM</span><h2 id="room-title">Your room</h2></div>
+            <button id="leave-button" class="text-button" type="button">← Back home</button>
+          </div>
+          <div class="room-panel">
+            <div class="room-main">
+              <div class="room-code-block">
+                <div><span class="room-label">GROUP CODE</span><strong id="room-code">------</strong></div>
+                <button id="copy-button" class="copy-button" type="button">Copy invite <span aria-hidden="true">↗</span></button>
+              </div>
+              <p id="room-status" class="room-status" role="status" aria-live="polite"><span class="status-dot"></span> Getting your room ready…</p>
+              <div id="participants" class="participants" aria-live="polite"></div>
+              <div class="room-controls">
+                <button id="mic-button" class="mic-button" type="button" disabled><span id="mic-icon" aria-hidden="true">◉</span><span id="mic-label">Connecting mic…</span></button>
+                <p class="mic-hint">You join muted.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <audio id="remote-audio" autoplay></audio>
+  </body>
+</html>
